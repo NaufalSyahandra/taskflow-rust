@@ -12,13 +12,13 @@ fn database(env: &Env) -> Database {
         )
         .apply_env(env);
 
-    if let Some(url) = env.get::<String>("MIGRATOR_DATABASE_URL") {
-        if !url.is_empty() {
-            database.add_connection(
-                "migrator",
-                ConnectionConfig::new(url).initialize("SET ROLE taskflow_schema_owner"),
-            );
-        }
+    if let Some(url) = env.get::<String>("MIGRATOR_DATABASE_URL")
+        && !url.is_empty()
+    {
+        database.add_connection(
+            "migrator",
+            ConnectionConfig::new(url).initialize("SET ROLE taskflow_schema_owner"),
+        );
     }
 
     database
